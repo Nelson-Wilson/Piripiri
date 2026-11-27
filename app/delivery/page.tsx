@@ -4,7 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import DeliveryShareButton from "@/components/DeliveryShareButton";
-import DeliveryPosterCarousel from "@/components/DeliveryPosterCarousel";
+import DeliveryPoster from "@/components/DeliveryPoster";
 import { telHref } from "@/lib/site";
 
 const steps = [
@@ -67,7 +67,7 @@ export default function DeliveryPage() {
               </div>
             </div>
 
-            <DeliveryPosterCarousel />
+            <DeliveryPoster />
           </div>
         </section>
       </main>

@@ -11,6 +11,7 @@ const heroPhotos = [
   { src: "/images/hero-chicken.jpg", alt: "Frango grelhado, especialidade da casa Piri Piri" },
   { src: "/images/fotos/frango-inteiro.webp", alt: "Frango inteiro Piri Piri servido com acompanhamentos" },
   { src: "/images/fotos/camarao-grelhado.webp", alt: "Camarão grelhado, uma das especialidades Piri Piri" },
+  { src: "/images/delivery-poster-wide.webp", mobileSrc: "/images/delivery-poster-mobile.webp", tabletSrc: "/images/delivery-poster-square.webp", alt: "Cartaz Piri Piri com informações de entrega ao domicílio" },
 ];
 
 const perks = [
@@ -30,18 +31,21 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="inicio" aria-label="Destaques Piri Piri" className="relative w-full overflow-hidden bg-ink-900">
+    <section id="inicio" aria-label="Destaques Piri Piri" className="relative w-full overflow-hidden bg-[#b90000]">
       <div className="absolute inset-0" aria-hidden="true">
         {heroPhotos.map((photo, index) => (
-          <Image
-            key={photo.src}
-            src={photo.src}
-            alt=""
-            fill
-            priority={index === 0}
-            sizes="100vw"
-            className={`object-cover object-center transition-opacity duration-1000 lg:object-[right_40%] ${index === activePhoto ? "opacity-100" : "opacity-0"}`}
-          />
+          <picture key={photo.src} className={`absolute inset-0 transition-opacity duration-1000 ${index === activePhoto ? "opacity-100" : "opacity-0"}`}>
+            {"mobileSrc" in photo && photo.mobileSrc && <source media="(max-width: 639px)" srcSet={photo.mobileSrc} />}
+            {"tabletSrc" in photo && photo.tabletSrc && <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={photo.tabletSrc} />}
+            <Image
+              src={photo.src}
+              alt=""
+              fill
+              priority={index === 0}
+              sizes="100vw"
+              className={`${"mobileSrc" in photo ? "object-contain" : "object-cover object-center lg:object-[right_40%]"}`}
+            />
+          </picture>
         ))}
       </div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/25 lg:to-transparent" />
