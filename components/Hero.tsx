@@ -4,6 +4,7 @@ import { ArrowRight, Phone, Zap, ShoppingBag, Bike } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { telHref } from "@/lib/site";
+import DeliveryInfo from "./DeliveryInfo";
 
 const heroPhotos = [
   { src: "/images/bg/hero.webp", alt: "Frango Piri Piri acabado de grelhar na brasa" },
@@ -44,9 +45,8 @@ export default function Hero() {
         ))}
       </div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/25 lg:to-transparent" />
-
       <div className="container-x relative z-10 flex min-h-[100svh] flex-col justify-end pb-14 pt-28 lg:min-h-[max(620px,43vw)] lg:justify-center lg:pb-10 lg:pt-24">
-        <div className="max-w-[600px]">
+        <div className="max-w-[600px] lg:max-w-[850px]">
           <p className="hero-anim text-[11px] font-semibold uppercase tracking-[0.5em] text-gold-400" style={{ animationDelay: "0.05s" }}>
             Restaurante Piri Piri
           </p>
@@ -72,6 +72,7 @@ export default function Hero() {
               <Phone className="h-4 w-4 text-gold-400" />
               Pedir Agora
             </a>
+            <DeliveryInfo />
           </div>
 
           <ul className="hero-anim mt-9 flex flex-wrap gap-x-7 gap-y-4" style={{ animationDelay: "0.6s" }}>

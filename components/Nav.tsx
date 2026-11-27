@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { Wordmark } from "./Logo";
 import { telHref } from "@/lib/site";
 
 const links = [
   { href: "#inicio", label: "Início" },
+  { href: "/delivery", label: "Delivery" },
   { href: "#especialidades", label: "Especialidades" },
   { href: "#menu", label: "Menu" },
   { href: "#galeria", label: "Galeria" },
@@ -16,8 +18,10 @@ const links = [
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const homeAnchor = (href: string) => pathname === "/" ? href : `/${href}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -36,14 +40,10 @@ export default function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[120] transition-all duration-500 ${
-          scrolled
-            ? "border-b border-gold-500/15 bg-ink-900/70 py-2.5 backdrop-blur-2xl supports-[backdrop-filter]:bg-ink-900/55"
-            : "border-b border-transparent bg-gradient-to-b from-ink-900/85 to-transparent py-4"
-        }`}
+        className={`fixed inset-x-0 top-0 z-[120] border-b border-white/10 bg-black/20 backdrop-blur-xl transition-all duration-500 ${scrolled ? "py-2.5" : "py-4"}`}
       >
         <div className="container-x flex items-center justify-between gap-6">
-          <a href="#inicio" aria-label="Piri Piri Maputo — início" className="shrink-0">
+          <a href={homeAnchor("#inicio")} aria-label="Piri Piri Maputo — início" className="shrink-0">
             <Wordmark small={scrolled} />
           </a>
 
@@ -51,7 +51,7 @@ export default function Nav() {
             {links.map((l) => (
               <a
                 key={l.href}
-                href={l.href}
+                href={l.href.startsWith("#") ? homeAnchor(l.href) : l.href}
                 className="group relative rounded-full px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-cream/70 transition-colors hover:text-cream"
               >
                 {l.label}
@@ -70,7 +70,7 @@ export default function Nav() {
               </span>
               84 672 4350
             </a>
-            <a href="#contactos" className="btn btn-gold hidden !px-5 !py-2.5 !text-[10.5px] sm:inline-flex">
+            <a href={homeAnchor("#contactos")} className="btn btn-gold hidden !px-5 !py-2.5 !text-[10.5px] sm:inline-flex">
               Pedir agora
             </a>
             <button
@@ -107,7 +107,7 @@ export default function Nav() {
               {links.map((l, i) => (
                 <a
                   key={l.href}
-                  href={l.href}
+                  href={l.href.startsWith("#") ? homeAnchor(l.href) : l.href}
                   onClick={() => setOpen(false)}
                   style={{ animationDelay: `${0.06 * i + 0.08}s` }}
                   className="anim-slide-left group flex items-baseline justify-between border-b border-cream/8 py-3.5"

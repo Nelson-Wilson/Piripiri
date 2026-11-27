@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Phone, MapPin, Facebook, Instagram, MessageCircle } from "lucide-react";
 import { Wordmark } from "./Logo";
 import { telHref, waHref, mapsHref, facebookHref, instagramHref } from "@/lib/site";
@@ -19,6 +22,7 @@ const social = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
   return (
     <footer className="relative overflow-hidden border-t border-cream/10 bg-ink-900 pb-24 pt-8 lg:pb-6">
       <div aria-hidden className="absolute inset-0 bg-[#a60d26]/75" />
@@ -28,7 +32,7 @@ export default function Footer() {
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="text-[11px] text-cream/75 transition-colors hover:text-gold-300">{l.label}</a>
+                <a href={pathname === "/" ? l.href : `/${l.href}`} className="text-[11px] text-cream/75 transition-colors hover:text-gold-300">{l.label}</a>
               </li>
             ))}
           </ul>
