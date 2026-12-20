@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowRight, Quote, Star } from "lucide-react";
 import Reveal from "./Reveal";
@@ -22,14 +21,17 @@ export default function About() {
       className="relative overflow-hidden bg-ink-900 lg:grid lg:grid-cols-[34%_1fr]"
     >
       <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[320px]">
-        <Image
-          src="/images/p13.webp"
-          alt="Fachada do Restaurante Píri Píri na Av. 24 de Julho, Maputo"
-          fill
-          sizes="(max-width: 1024px) 100vw, 34vw"
-          className="object-cover photo-grade"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-black/70 max-lg:bg-gradient-to-t max-lg:from-black/80" />
+        <video
+          src="/Sobre/WhatsApp%20Video%202026-12-19%20at%2014.51.49.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          className="absolute inset-0 h-full w-full object-cover"
+        >
+          O seu navegador não suporta vídeo.
+        </video>
       </div>
 
       <div className="relative grid items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:px-10 lg:py-10 xl:pr-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]">

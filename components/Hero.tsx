@@ -7,11 +7,14 @@ import { telHref } from "@/lib/site";
 import DeliveryInfo from "./DeliveryInfo";
 
 const heroPhotos = [
-  { src: "/images/bg/hero.webp", alt: "Frango Piri Piri acabado de grelhar na brasa" },
-  { src: "/images/hero-chicken.jpg", alt: "Frango grelhado, especialidade da casa Piri Piri" },
-  { src: "/images/fotos/frango-inteiro.webp", alt: "Frango inteiro Piri Piri servido com acompanhamentos" },
-  { src: "/images/fotos/camarao-grelhado.webp", alt: "Camarão grelhado, uma das especialidades Piri Piri" },
-  { src: "/images/delivery-poster-wide.webp", mobileSrc: "/images/delivery-poster-mobile.webp", tabletSrc: "/images/delivery-poster-square.webp", alt: "Cartaz Piri Piri com informações de entrega ao domicílio" },
+  { name: "frango", alt: "Frango grelhado com acompanhamentos" },
+  { name: "prato", alt: "Prato de camarões com batatas" },
+  { name: "camaroes", alt: "Camarões grelhados com batatas" },
+  { name: "bebidas", alt: "Bebidas da casa" },
+  { name: "mesa", alt: "Prato servido à mesa" },
+  { name: "arroz-camarao", alt: "Arroz de camarão" },
+  { name: "sobremesa", alt: "Sobremesa da casa" },
+  { name: "caril", alt: "Caril com acompanhamento" },
 ];
 
 const perks = [
@@ -34,16 +37,15 @@ export default function Hero() {
     <section id="inicio" aria-label="Destaques Piri Piri" className="relative w-full overflow-hidden bg-[#b90000]">
       <div className="absolute inset-0" aria-hidden="true">
         {heroPhotos.map((photo, index) => (
-          <picture key={photo.src} className={`absolute inset-0 transition-opacity duration-1000 ${index === activePhoto ? "opacity-100" : "opacity-0"}`}>
-            {"mobileSrc" in photo && photo.mobileSrc && <source media="(max-width: 639px)" srcSet={photo.mobileSrc} />}
-            {"tabletSrc" in photo && photo.tabletSrc && <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={photo.tabletSrc} />}
+          <picture key={photo.name} className={`absolute inset-0 transition-opacity duration-1000 ${index === activePhoto ? "opacity-100" : "opacity-0"}`}>
+            <source media="(max-width: 767px)" srcSet={`/images/hero-slides/${photo.name}-mobile.webp`} />
             <Image
-              src={photo.src}
+              src={`/images/hero-slides/${photo.name}-desktop.webp`}
               alt=""
               fill
               priority={index === 0}
               sizes="100vw"
-              className={`${"mobileSrc" in photo ? "object-contain" : "object-cover object-center lg:object-[right_40%]"}`}
+              className="object-cover object-center"
             />
           </picture>
         ))}
@@ -99,7 +101,7 @@ export default function Hero() {
       <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2" role="group" aria-label="Fotografias em destaque">
         {heroPhotos.map((photo, index) => (
           <button
-            key={photo.src}
+            key={photo.name}
             type="button"
             aria-label={`Mostrar fotografia ${index + 1}: ${photo.alt}`}
             aria-pressed={index === activePhoto}
